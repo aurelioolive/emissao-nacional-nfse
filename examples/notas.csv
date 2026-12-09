@@ -1,0 +1,4 @@
+arquivo,documento,tipo_documento,nome,email,cep,cmun,logradouro,numero,complemento,bairro,valor,competencia,descricao,informacoes_complementares
+exemplo-b2b,11111111111111,CNPJ,Empresa Cliente Fictícia Ltda,financeiro@example.com,00000000,3550308,Rua Fictícia,100,,Bairro Fictício,1500.00,2026-12-01,Serviço fictício de demonstração para nota B2B.,Contrato fictício 0001.
+exemplo-b2c-cpf,00000000000,CPF,Pessoa Física Fictícia,consumidor@example.com,,,,,,,250.00,2026-12-01,Serviço fictício de demonstração para nota B2C com CPF.,
+exemplo-b2c-sem-tomador,,,,,,,,,,,75.50,2026-12-01,Serviço fictício de demonstração para nota B2C sem tomador identificado.,

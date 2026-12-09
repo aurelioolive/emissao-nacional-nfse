@@ -1,0 +1,46 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+
+# Certificados, chaves e segredos (nunca versionar)
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+.env
+.env.*
+!.env.example
+
+# Artefatos de emissão (XML de DPS/NFS-e, PDFs e respostas)
+saida/
+saida-*/
+*.pdf
+
+# Estado local da numeração
+estado-*.json
+.nfse-estado/
+
+# Configuração local com dados reais (nunca versionar)
+nfse.toml
+nfse.*.toml
+/notas.csv
+/notas-*.csv
+!examples/nfse.toml
+
+# XSDs oficiais: baixados do portal gov.br, não redistribuídos aqui
+xsd/
+.tmp-xsd/
+
+.DS_Store
+.idea/
+.vscode/

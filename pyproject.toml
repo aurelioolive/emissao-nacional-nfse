@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nfse-nacional-referencia"
+version = "0.1.0"
+description = "Implementação de referência, genérica e aberta, para emitir NFS-e pela API Sefin Nacional (Sistema Nacional NFS-e)."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Contribuidores" }]
+dependencies = [
+    "cryptography>=43",
+    "lxml>=5.3",
+    "qrcode[pil]>=8.0",
+    "reportlab>=4.2",
+    "requests>=2.32",
+    "signxml>=4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=5.0",
+]
+weasyprint = [
+    "weasyprint>=63",
+]
+
+[project.scripts]
+nfse = "nfse.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "xsd: testes que precisam dos XSDs oficiais baixados por scripts/baixar_xsds.py",
+]
+
+[tool.coverage.run]
+source = ["src/nfse"]
+branch = true

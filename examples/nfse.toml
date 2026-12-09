@@ -1,0 +1,34 @@
+# Configuração fictícia para o dry-run do exemplo.
+# Substitua pelos dados reais somente em uma cópia fora do Git.
+
+[prestador]
+cnpj = "00000000000000"
+nome = "Empresa Fictícia Ltda"
+inscricao_municipal = ""
+municipio_ibge = "3550308"
+
+[regime]
+op_simp_nac = "3"          # 3 = ME/EPP optante pelo Simples Nacional
+reg_ap_trib_sn = "1"
+reg_esp_trib = "0"
+
+[servico]
+codigo_tributacao_nacional = "010101"
+codigo_nbs = "101010100"
+descricao = "Serviço fictício para demonstração da implementação de referência."
+
+[tributos]
+p_tot_trib_sn = "6.00"
+
+[emissao]
+ambiente = "restrita"
+serie = "1"
+ver_aplic = "nfse-referencia-1.0"
+# Vazio = padrão do ambiente (1.01 em produção, 1.02 na restrita).
+leiaute = ""
+# Na v1.02, informe os dados de IBS/CBS exigidos pelo seu contador.
+incluir_ibscbs = false
+ind_final = "0"
+c_ind_op = ""
+cst_ibscbs = "000"
+c_class_trib = "000001"
