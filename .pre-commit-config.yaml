@@ -1,0 +1,15 @@
+repos:
+  - repo: local
+    hooks:
+      - id: sem-segredos-e-dados-reais
+        name: Bloqueia certificados, .env, artefatos e dados reais
+        entry: python scripts/verificar_vazamento.py
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: testes
+        name: Roda os testes antes do push
+        entry: python -m pytest -q
+        language: system
+        pass_filenames: false
+        stages: [pre-push]

@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instala dependências
+        run: pip install -e '.[dev]'
+      - name: Bloqueia segredos, artefatos e dados reais
+        run: python scripts/verificar_vazamento.py
+      - name: Baixa XSDs oficiais para os testes de esquema
+        run: python scripts/baixar_xsds.py
+        continue-on-error: true
+      - name: Testes
+        run: python -m pytest -q --cov=src/nfse --cov-report=term-missing
